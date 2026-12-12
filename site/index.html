@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeframes</title>
+<meta name="claude:search" content="Timeframes is a daily film puzzle game (not a frame-ordering game). Players drag seven Academy Award winners from one category into order of release year, with four tries; films in the right spot turn blue and lock after each guess. It opens on a clean ink-blue title screen with a close-up film-strip icon, in the style of a newspaper games section. Fridays feature International Feature winners and Sundays bring a special edition of nominees that lost.">
+<meta name="description" content="Timeframes is a daily film puzzle. Put Academy Award winners from one category in order of release year. Four tries, new puzzle every day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='100' height='100' rx='22'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='100' height='100' fill='%231F3C96'/%3E%3Cg fill='%23FAF9F5' transform='translate%2850 50%29 scale%281.45%29 translate%28-50 -50%29 translate%2810 -6%29 rotate%28-18 50 50%29'%3E%3Crect x='10' y='-48' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='-28' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='-8' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='12' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='32' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='52' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='72' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='92' width='11' height='11' rx='3.5'/%3E%3Crect x='10' y='112' width='11' height='11' rx='3.5'/%3E%3Crect x='28' y='-74' width='160' height='22' rx='6'/%3E%3Crect x='28' y='-44' width='160' height='22' rx='6'/%3E%3Crect x='28' y='-14' width='160' height='22' rx='6'/%3E%3Crect x='28' y='16' width='160' height='22' rx='6'/%3E%3Crect x='28' y='46' width='160' height='22' rx='6'/%3E%3Crect x='28' y='76' width='160' height='22' rx='6'/%3E%3Crect x='28' y='106' width='160' height='22' rx='6'/%3E%3Crect x='28' y='136' width='160' height='22' rx='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://playtimeframes.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Timeframes">
+<meta property="og:title" content="Timeframes: a daily film puzzle">
+<meta property="og:description" content="Put seven Academy Award winners in release order. Four tries, new puzzle every day.">
+<meta property="og:url" content="https://playtimeframes.com/">
+<meta property="og:image" content="https://playtimeframes.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timeframes: a blue film-strip emblem and the words Put Academy Award winners in release order">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3C96">
+<meta name="apple-mobile-web-app-title" content="Timeframes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zilla+Slab:wght@700&family=Poppins:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clean newspaper-games daily, playful and quick, still Cansler Culture underneath.
+   IDEA: a games-section title screen that opens onto a stack of title cards you shuffle into running order.
+   PICTURE: a tilted close-up of a film strip's edge, sprocket holes and frames bleeding off the tile; in play, the card stack.
+   COLOUR and TYPE: ink blue #1F3C96 owns the game, paper #FAF9F5 ground, black ink; Zilla Slab name, Anton heads, Poppins UI, Source Serif text.
+   LAYOUT: splash fills the screen; game is one centred column with a slim bar; results arrive as a bottom sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#FAF9F5,#111216);--ink:light-dark(#111111,#F1EFE8);--mute:light-dark(#5f5b52,#a7a49b);--card:light-dark(#ffffff,#1d1f25);--line:light-dark(#dcd8cc,#33363e);--blue:light-dark(#1F3C96,#8EA6FF);--on-blue:light-dark(#ffffff,#0c1330);--deep:light-dark(#1F3C96,#15275f);--paper:#FAF9F5;--shadow:light-dark(rgba(17,17,17,.10),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.ui{font:600 14px/1.3 Poppins,system-ui,sans-serif}
+a{color:var(--blue)}
+button{font:600 16px/1 Poppins,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pill{min-height:52px;padding:0 28px;border-radius:999px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 100 100"><g fill="currentColor" transform="translate(50 50) scale(1.45) translate(-50 -50) translate(10 -6) rotate(-18 50 50)"><rect x="10" y="-48" width="11" height="11" rx="3.5"/><rect x="10" y="-28" width="11" height="11" rx="3.5"/><rect x="10" y="-8" width="11" height="11" rx="3.5"/><rect x="10" y="12" width="11" height="11" rx="3.5"/><rect x="10" y="32" width="11" height="11" rx="3.5"/><rect x="10" y="52" width="11" height="11" rx="3.5"/><rect x="10" y="72" width="11" height="11" rx="3.5"/><rect x="10" y="92" width="11" height="11" rx="3.5"/><rect x="10" y="112" width="11" height="11" rx="3.5"/><rect x="28" y="-74" width="160" height="22" rx="6"/><rect x="28" y="-44" width="160" height="22" rx="6"/><rect x="28" y="-14" width="160" height="22" rx="6"/><rect x="28" y="16" width="160" height="22" rx="6"/><rect x="28" y="46" width="160" height="22" rx="6"/><rect x="28" y="76" width="160" height="22" rx="6"/><rect x="28" y="106" width="160" height="22" rx="6"/><rect x="28" y="136" width="160" height="22" rx="6"/></g></symbol>
+  </defs>
+</svg>
+
+<style>
+.splash{position:fixed;inset:0;z-index:20;background:var(--deep);color:var(--paper);display:grid;place-items:center;padding:28px 20px;overflow:auto;transition:opacity .35s,transform .35s}
+.splash.gone{opacity:0;transform:scale(1.03);pointer-events:none}
+.sp{position:relative;text-align:center;max-width:420px;display:grid;justify-items:center;gap:6px}
+.icon{width:104px;height:104px;border-radius:24px;background:#1F3C96;color:var(--paper);overflow:hidden;box-shadow:0 0 0 2px var(--paper);animation:rise .6s ease-out both}
+.icon svg{width:100%;height:100%;display:block}
+.word{font:700 clamp(42px,12vw,56px)/1 "Zilla Slab",Rockwell,Georgia,serif;margin:18px 0 6px;letter-spacing:-.01em}
+.tag{font:500 19px/1.35 Poppins,system-ui,sans-serif;margin:0 0 26px;opacity:.95;text-wrap:balance}
+.sp .pill{background:var(--paper);color:#1F3C96;min-width:220px;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.sp .pill:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.when{margin-top:20px;display:grid;gap:2px;opacity:.9}
+.when b{font:700 15px/1.3 Poppins,sans-serif}
+.word{position:relative}
+.beta{position:absolute;left:100%;top:-2px;margin-left:6px;font:700 11px/1 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:4px 7px 3px;opacity:.9}
+@media(max-width:400px){.beta{position:static;display:inline-block;vertical-align:super;margin-left:4px}}
+.from{margin-top:16px;font:500 13px/1.3 Poppins,sans-serif;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+<section class="splash" id="splash" aria-label="Timeframes title screen">
+  <div class="sp">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#emblem"/></svg></span>
+    <h1 class="word">Timeframes<span class="beta" id="beta">Beta</span></h1>
+    <p class="tag">Put Academy Award winners in release order.</p>
+    <button class="pill" id="play">Play</button>
+    <div class="when"><b id="spDate">&nbsp;</b><span class="ui" id="spNo">&nbsp;</span></div>
+    <div class="from">A daily film puzzle from Cansler Culture</div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:40px auto minmax(0,1fr) auto;grid-template-areas:'back tile brand icons' 'back tile byline byline';column-gap:10px;row-gap:6px;align-items:center;padding:10px 8px}
+.bar .in>div:first-child{grid-area:back}
+.brand{grid-area:brand;display:flex;align-items:flex-end;min-width:0;align-self:end}
+.bt{display:flex;align-items:center;gap:9px;font:700 28px/.74 "Zilla Slab",Rockwell,Georgia,serif;padding-top:1px;white-space:nowrap;letter-spacing:-.01em}
+.tile{grid-area:tile;align-self:stretch;width:44px;border-radius:10px;box-shadow:0 0 0 1.5px #1F3C96;background:#1F3C96;color:var(--paper);overflow:hidden;flex:none}
+.tile svg{width:100%;height:100%;display:block}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.ib:hover{background:var(--line)}
+.ib svg{width:22px;height:22px}
+.right{grid-area:icons;display:flex;justify-content:flex-end;margin:-12px 0}
+.right .ib{width:40px}
+@media(max-width:380px){.bt{font-size:25px}.byline{font-size:11px}.right .ib{width:34px}}
+</style>
+<header class="bar"><div class="in">
+  <div><button class="ib" id="home" aria-label="Back to title screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <span class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emblem"/></svg></span>
+  <div class="brand"><div class="bt">Timeframes</div></div>
+  <div class="byline">A daily film puzzle from <a href="https://canslerculture.substack.com/subscribe">Cansler Culture</a></div>
+  <div class="right">
+    <button class="ib" id="helpBtn" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+    <button class="ib" id="statsBtn" aria-label="Statistics"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button>
+    <button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  </div>
+</div>
+</header>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.head{padding:18px 0 10px;text-align:center}
+.meta{color:var(--mute)}
+.byline{grid-area:byline;font:500 12px/1 Poppins,system-ui,sans-serif;color:var(--mute);align-self:start;white-space:nowrap}
+.byline a{color:inherit;text-underline-offset:2px}
+.chip{display:inline-block;margin-top:10px;background:#1F3C96;color:#fff;padding:6px 12px;border-radius:999px;font:600 12px/1.2 Poppins,sans-serif}
+.chip:empty{display:none}
+.cat{font:400 clamp(26px,7.4vw,40px)/1.05 Anton,Impact,sans-serif;margin:8px 0 6px;text-transform:uppercase;text-wrap:balance}
+.how{text-wrap:balance}
+.how b{font:600 1em/1 Poppins,system-ui,sans-serif;color:var(--blue)}
+.how{margin:4px 0 0;color:var(--ink);font-size:18px;line-height:1.4}
+</style>
+<main id="game">
+<section class="head" aria-live="polite">
+  <div class="meta ui" id="pMeta">&nbsp;</div>
+  <div class="chip" id="edition"></div>
+  <h2 class="cat" id="cat">&nbsp;</h2>
+  <p class="how" id="how">Earliest at the top.</p>
+</section>
+
+<style>
+.ends{display:flex;justify-content:space-between;color:var(--mute);padding:4px 2px}
+.board{position:relative;margin:4px 0 6px}
+.slot{position:absolute;left:0;width:26px;display:grid;place-items:center;font:700 15px/1 Poppins,sans-serif;color:var(--mute)}
+.card{position:absolute;left:34px;right:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 4px 0 12px;box-shadow:0 2px 0 var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .22s cubic-bezier(.2,.8,.3,1.1),box-shadow .2s;cursor:grab}
+.card.drag{transition:box-shadow .2s;box-shadow:0 16px 30px var(--shadow);z-index:6;cursor:grabbing}
+.card.drag .lift{transform:rotate(-1.2deg) scale(1.02)}
+.lift{display:contents}
+.pst{flex:none;width:34px;aspect-ratio:2/3;border-radius:4px;display:none;background-repeat:no-repeat;box-shadow:0 0 0 1px var(--line)}
+.posters .pst{display:block}
+.txt{flex:1;line-height:1.2}
+.ttl{font:600 15px/1.2 Poppins,system-ui,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font-size:14px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot{flex:none;width:28px;height:28px;border-radius:50%;font:700 14px/1 Poppins,sans-serif;display:none;place-items:center}
+.spot.ok{display:grid;background:#1F3C96;color:#fff}
+.spot.no{display:grid;border:2px solid var(--ink)}
+.yr{flex:none;font:400 24px/1 Anton,Impact,sans-serif;color:var(--blue);display:none;padding-right:8px}
+.done .yr{display:block;animation:flip .5s ease-out both}
+@keyframes flip{from{opacity:0;transform:rotateX(90deg)}to{opacity:1;transform:none}}
+.mv{flex:none;display:flex;flex-direction:column}
+.mv button{width:40px;height:24px;font-size:12px;color:var(--mute)}
+.mv button:disabled{opacity:.25}
+.done .mv{display:none}
+.card{z-index:1}
+.card.locked{background:#1F3C96;border-color:#1F3C96;color:#fff;cursor:default;box-shadow:0 2px 0 #13265f}
+.card.locked .sub{color:rgba(255,255,255,.78)}
+.card.locked .mv{visibility:hidden}
+.card.locked .spot{display:grid;color:#fff}
+.card.pop{animation:pop .45s ease-out}
+@keyframes pop{40%{scale:1.04}}
+.compact .ttl{-webkit-line-clamp:1}
+.compact .sub{font-size:13px}
+.shake{animation:shake .32s ease-in-out}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.done .card{cursor:default}
+.win .card{border-color:#1F3C96}
+</style>
+<div class="ends ui" aria-hidden="true"><span>Earliest</span><span id="tryLbl"></span></div>
+<div class="board" id="board" role="list"></div>
+<div class="ends ui" aria-hidden="true"><span>Latest</span><span id="dots" aria-hidden="true"></span></div>
+
+<style>
+.ctl{display:flex;gap:10px;padding:14px 0 6px}
+.go{background:#1F3C96;color:#fff;flex:1;box-shadow:0 3px 0 #13265f}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 #13265f}
+.ghost{border:2px solid var(--ink)}
+.ghost[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{min-height:2.6em;margin:8px 2px 0;color:var(--mute);font-size:15px;text-align:center}
+.toast{position:fixed;left:50%;top:100px;transform:translate(-50%,-12px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font:600 15px/1.2 Poppins,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="ctl" id="ctl">
+  <button class="pill ghost" id="posterBtn" aria-pressed="false">Posters</button>
+  <button class="pill go" id="submit">Submit</button>
+</div>
+<p class="hint" id="hint">Drag the cards, or use the arrows. You get three tries.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:26;max-width:560px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:10px 20px 34px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 8px}
+.sx{position:absolute;right:8px;top:8px}
+.verdict{font:400 clamp(30px,8vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:14px 0 2px;text-align:center}
+.vsub{text-align:center;color:var(--mute);margin:0 0 16px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:4px 0 14px}
+.nums strong{display:block;font:400 30px/1 Anton,Impact,sans-serif}
+.nums span{font:500 12px/1.2 Poppins,sans-serif;color:var(--mute)}
+.bars{display:grid;gap:6px;margin:0 0 18px}
+.bar2{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;font:600 13px/1 Poppins,sans-serif}
+.bar2 i{display:block;background:var(--mute);color:var(--bg);font-style:normal;padding:4px 7px;text-align:right;border-radius:4px;min-width:26px}
+.bar2 i.hi{background:#1F3C96;color:#fff}
+.sharebox{display:flex;gap:12px;align-items:center;justify-content:center;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
+.grid{display:grid;gap:4px}
+.grid .gr{display:flex;gap:4px}
+.grid i{width:18px;height:18px;border-radius:4px;background:var(--line)}
+.grid i.y{background:#1F3C96}
+.cd{text-align:center;margin:0 0 18px}
+.cd strong{display:block;font:400 30px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+h4{font:700 13px/1.2 Poppins,sans-serif;margin:18px 0 6px;color:var(--mute)}
+.ans{list-style:none;padding:0;margin:0}
+.ans li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ans .y{font:400 24px/1 Anton,Impact,sans-serif;color:var(--blue)}
+.ans a.t{font:600 15px/1.25 Poppins,sans-serif;color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+.note{font-size:14px;color:var(--mute);margin-top:3px}
+.note a{color:inherit}
+.qy{margin:10px 0 4px}
+.more a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:600 14px/1.3 Poppins,sans-serif}
+</style>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="verdict">
+  <div class="grab" aria-hidden="true"></div>
+  <button class="ib sx" data-shut aria-label="Close">✕</button>
+  <p class="verdict" id="verdict"></p>
+  <p class="vsub" id="vsub"></p>
+  <div class="sharebox"><div class="grid" id="grid"></div><button class="pill go" id="copy">Share</button></div>
+  <div class="cd"><span class="ui">Next puzzle in</span><strong id="cd">--:--:--</strong></div>
+  <h4>Your stats</h4>
+  <div class="nums" id="nums"></div>
+  <div class="bars" id="bars"></div>
+  <h4>The lineup</h4>
+  <ol class="ans" id="ans"></ol>
+  <p class="small qy">Years are Oscar qualifying years, the year each film first played in Los Angeles.</p>
+  <div class="more">
+    <a id="catLink" href="#">About this category on Wikipedia<span aria-hidden="true">→</span></a>
+    <a href="https://canslerculture.substack.com/subscribe">Support the game by subscribing to Cansler Culture<span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:24px;max-width:min(440px,92vw);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font:400 28px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+dialog p{margin:0 0 10px}
+dialog .sx{top:10px;right:10px}
+.ex{display:grid;gap:8px;margin:10px 0 14px}
+.ex div{display:flex;align-items:center;gap:10px;font-size:15px}
+.ex .spot{position:static;transform:none;display:inline-grid}
+.ex .lk{flex:none;width:34px;height:22px;border-radius:6px;background:#1F3C96}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--mute);font:400 13px/1.3 "Source Serif 4",serif}
+.seg{display:flex;background:var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:36px;padding:0 12px;border-radius:999px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px var(--shadow)}
+.sw{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:#1F3C96}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.small{font-size:14px;color:var(--mute)}
+.tmdb img{display:block;margin:4px 0 8px;height:12px;width:auto}
+</style>
+<dialog id="helpDlg">
+  <button class="ib sx" data-close aria-label="Close">✕</button>
+  <h3>How to play</h3>
+  <p>Drag Academy Award winners from one category into order of release year, earliest at the top. You get four tries.</p>
+  <div class="ex">
+    <div><span class="lk"></span> After each guess, films in the right spot turn blue and lock in place.</div>
+  </div>
+  <p>Posters unlock after your first guess.</p>
+  <p><b>Fridays</b> bring a special category that changes every few months, starting with International Feature. <b>Sunday Edition</b> uses nominees that lost.</p>
+  <p class="small">Years are Oscar qualifying years: the year a film first played in Los Angeles. A few films opened earlier elsewhere, so their year here can differ from the original release. A new puzzle arrives at midnight where you are.</p>
+</dialog>
+<dialog id="setDlg">
+  <button class="ib sx" data-close aria-label="Close">✕</button>
+  <h3>Settings</h3>
+  <div class="row"><span class="ui">Appearance</span>
+    <div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div>
+  <div class="row"><span class="ui">Posters on by default<small>Show posters automatically once they unlock after your first guess.</small></span>
+    <button class="sw" id="postSw" role="switch" aria-checked="false" aria-label="Posters on by default"></button></div>
+  <h3 style="margin-top:22px">About</h3>
+  <p class="small">Timeframes is made by <a href="https://canslerculture.substack.com/t/movies">Cansler Culture</a>, a newsletter about soft power, international politics and popular culture.</p>
+  <p class="small">Nominations data from the Academy of Motion Picture Arts and Sciences awards database. Timeframes is not affiliated with the Academy. Film links go to IMDb.</p>
+  <p class="small tmdb">Posters and film data from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p class="small"><b>Privacy.</b> Your stats and streaks are saved only in this browser. Timeframes counts anonymous plays, results and shares, with a rough country, to see how the game is doing. No cookies, no accounts, nothing that identifies you.</p>
+  <p class="small"><b>Beta.</b> Timeframes is new. If something looks wrong, reply to any Cansler Culture email.</p>
+</dialog>
+
+<script>
+{
+const LAUNCH = [2026, 12, 16];                 // year, month, day of Timeframes #1
+const SITE = 'playtimeframes.com';
+const KEY = 'timeframes:v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(KEY + ':' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(KEY + ':' + k, JSON.stringify(v)); } catch {} }
+};
+const prefs = Object.assign({theme: 'auto', posters: false}, store.get('prefs', {}));
+function applyTheme() {
+  if (prefs.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', prefs.theme);
+  document.querySelectorAll('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === prefs.theme));
+  $('postSw').setAttribute('aria-checked', prefs.posters);
+}
+applyTheme();
+const sizeTile = () => {
+  const t = document.querySelector('.bar .tile'), bt = document.querySelector('.bar .bt'), by = document.querySelector('.bar .byline');
+  if (!t || !bt || !by) return;
+  const ctx = (sizeTile.c ||= document.createElement('canvas')).getContext('2d');
+  const ink = (el, text) => {
+    const cs = getComputedStyle(el), r = document.createRange(); r.selectNodeContents(el);
+    const box = r.getClientRects()[0] || el.getBoundingClientRect();
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = ctx.measureText(text);
+    return {top: box.top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, bottom: box.bottom - m.fontBoundingBoxDescent + m.actualBoundingBoxDescent};
+  };
+  const a = ink(bt, bt.textContent), b = ink(by, by.textContent);
+  t.style.alignSelf = 'start'; t.style.marginTop = '0px';
+  const r = t.getBoundingClientRect(), h = b.bottom - a.top;
+  const ring = 1.5, inner = h - ring * 2;
+  t.style.marginTop = (a.top + ring - r.top) + 'px'; t.style.height = inner + 'px'; t.style.width = inner + 'px'; t.style.marginLeft = ring + 'px'; t.style.marginRight = ring + 'px';
+};
+try { document.fonts.ready.then(sizeTile); document.fonts.addEventListener('loadingdone', sizeTile); document.fonts.load('700 28px "Zilla Slab"').then(sizeTile); document.fonts.load('500 12px Poppins').then(sizeTile); } catch {}
+addEventListener('resize', sizeTile); sizeTile();
+
+let P = null, puzzleNo = 0, order = [], state = null, locked = new Set(), fresh = new Set();
+const MAXT = 4;
+const LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const launch = new Date(LAUNCH[0], LAUNCH[1] - 1, LAUNCH[2]);
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const dayIdx = Math.round((today - launch) / 864e5);
+$('spDate').textContent = today.toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const DAY = iso(today);
+
+// Anonymous counts for the private stats page. Nothing identifying is sent; failures are ignored.
+function track(type, extra) {
+  try {
+    if (!/playtimeframes\.com$|\.pages\.dev$/.test(location.hostname)) return;
+    const body = JSON.stringify(Object.assign({type, day: DAY, n: puzzleNo}, extra || {}));
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', new Blob([body], {type: 'application/json'}))))
+      fetch('/api/event', {method: 'POST', body, headers: {'content-type': 'application/json'}, keepalive: true}).catch(() => {});
+  } catch {}
+}
+const sub = f => f.person || (f.song ? '“' + f.song + '”' : '') || f.country || '';
+const isRight = o => o.every((v, i) => v === i);
+const squares = t => t.map((id, i) => id === i ? '🟦' : '⬜').join('');
+
+// ---------- board ----------
+let H = 66, GAP = 18;
+const cards = () => [...$('board').querySelectorAll('.card')];
+function build() {
+  const n = P.films.length;
+  H = n > 7 ? 50 : n > 5 ? 56 : 66; GAP = n > 7 ? 8 : n > 5 ? 10 : 18;
+  $('board').classList.toggle('compact', n > 5);
+  $('board').style.height = (n * H + (n - 1) * GAP) + 'px';
+  $('board').innerHTML =
+    P.films.map((_, i) => `<span class="slot" style="top:${i * (H + GAP)}px;height:${H}px">${i + 1}</span>`).join('') +
+    P.films.map((f, id) => `
+    <div class="card" role="listitem" tabindex="0" data-id="${id}" style="height:${H}px"><span class="lift">
+      <span class="pst" aria-hidden="true" style="background-image:url('${esc(P.sprite)}');background-size:${n * 100}% 100%;background-position:${id / (n - 1) * 100}% 0"></span>
+      <span class="txt"><span class="ttl">${esc(f.film)}</span>${sub(f) ? `<span class="sub">${esc(sub(f))}</span>` : ''}</span>
+      <span class="spot"></span><span class="yr">${f.year}</span>
+      <span class="mv"><button data-mv="-1" aria-label="Move up">▲</button><button data-mv="1" aria-label="Move down">▼</button></span>
+    </span></div>`).join('');
+  layout();
+}
+const cardEl = id => $('board').querySelector(`.card[data-id="${id}"]`);
+const free = () => order.filter(id => !locked.has(id));
+function compose(fr) { const out = []; let k = 0; for (let i = 0; i < P.films.length; i++) out.push(locked.has(i) ? i : fr[k++]); return out; }
+function layout(skip) {
+  const n = order.length, step = H + GAP, fr = free();
+  cards().forEach(c => {
+    const id = +c.dataset.id, pos = order.indexOf(id), lk = locked.has(id) && !state.done;
+    if (skip !== id) c.style.transform = `translateY(${pos * step}px)`;
+    const [up, dn] = c.querySelectorAll('.mv button');
+    up.disabled = fr.indexOf(id) <= 0; dn.disabled = fr.indexOf(id) === fr.length - 1;
+    c.classList.toggle('locked', lk);
+    if (lk && fresh.has(id)) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+    c.querySelector('.spot').innerHTML = lk ? LOCK : '';
+    c.setAttribute('aria-label', `${pos + 1} of ${n}: ${P.films[id].film}` + (state.done ? `, ${P.films[id].year}` : lk ? ', locked in the right spot' : ''));
+  });
+  cards().forEach(c => { if (state.done) c.querySelector('.yr').style.animationDelay = (order.indexOf(+c.dataset.id) * 0.12) + 's'; });
+  fresh.clear();
+}
+function move(id, d) {
+  if (state.done || locked.has(id)) return;
+  const fr = free(), i = fr.indexOf(id), j = i + d;
+  if (j < 0 || j >= fr.length) return;
+  [fr[i], fr[j]] = [fr[j], fr[i]];
+  order = compose(fr); save(); layout();
+  const c = cardEl(id); c && c.focus();
+}
+let drag = null;
+$('board').addEventListener('pointerdown', e => {
+  const c = e.target.closest('.card');
+  if (!c || e.target.closest('button') || state.done || locked.has(+c.dataset.id)) return;
+  const id = +c.dataset.id;
+  drag = {id, c, y0: e.clientY, top: order.indexOf(id) * (H + GAP)};
+  c.setPointerCapture(e.pointerId); c.classList.add('drag');
+});
+$('board').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const step = H + GAP, slots = P.films.map((_, i) => i).filter(i => !locked.has(i));
+  const y = Math.max(slots[0] * step - 10, Math.min(slots[slots.length - 1] * step + 10, drag.top + e.clientY - drag.y0));
+  drag.c.style.transform = `translateY(${y}px)`;
+  let r = 0; slots.forEach((sl, k) => { if (Math.abs(sl * step - y) < Math.abs(slots[r] * step - y)) r = k; });
+  const fr = free().filter(x => x !== drag.id); fr.splice(r, 0, drag.id);
+  const next = compose(fr);
+  if (next.join() !== order.join()) { order = next; layout(drag.id); }
+});
+const endDrag = () => { if (!drag) return; drag.c.classList.remove('drag'); drag = null; save(); layout(); };
+$('board').addEventListener('pointerup', endDrag);
+$('board').addEventListener('pointercancel', endDrag);
+$('board').addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (b) move(+b.closest('.card').dataset.id, +b.dataset.mv); });
+$('board').addEventListener('keydown', e => {
+  const c = e.target.closest('.card');
+  if (c && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); move(+c.dataset.id, e.key === 'ArrowUp' ? -1 : 1); }
+});
+
+// ---------- game ----------
+function replay() {
+  locked = new Set();
+  state.tries.forEach(t => t.forEach((id, i) => { if (id === i) locked.add(id); }));
+  order = compose(order.filter(id => !locked.has(id)));
+}
+function save() { state.order = order; store.set('day', {n: puzzleNo, ...state}); }
+let tt;
+function toast(m) { clearTimeout(tt); $('toast').textContent = m; $('toast').classList.add('on'); tt = setTimeout(() => $('toast').classList.remove('on'), 2200); }
+const HINTS = ['Drag the cards, or use the arrows. You get four tries.',
+  'Blue films are in the right spot and locked. Move the rest.',
+  'Blue films are in the right spot and locked. Move the rest.',
+  'Last try. Blue films are locked in place.'];
+
+function submit() {
+  if (state.done) return;
+  if (!state.tries.length) track('start', {returning: getStats().played > 0 ? 1 : 0});
+  state.tries.push(order.slice());
+  const win = isRight(order), n = state.tries.length;
+  if (win || n >= MAXT) { finish(win, true); return; }
+  const before = new Set(locked);
+  replay();
+  const added = [...locked].filter(a => !before.has(a));
+  added.forEach(a => fresh.add(a));
+  save(); layout(); setTry();
+  $('board').classList.remove('shake'); void $('board').offsetWidth; $('board').classList.add('shake');
+  const left = MAXT - n === 1 ? 'One try left.' : `${['', 'One', 'Two', 'Three'][MAXT - n]} tries left.`;
+  const num = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][added.length] || added.length;
+  toast(added.length ? `${num} locked in. ${left}` : `None in the right spot. ${left}`);
+}
+function finish(win, live) {
+  state.done = true; state.won = win;
+  if (!win) order = P.films.map((_, i) => i);
+  save();
+  const st = getStats();
+  if (st.lastN !== puzzleNo) {
+    st.played++; st.dist[win ? state.tries.length - 1 : MAXT]++;
+    if (win) { st.wins++; st.streak = st.lastWinN === puzzleNo - 1 ? st.streak + 1 : 1; st.lastWinN = puzzleNo; st.max = Math.max(st.max, st.streak); }
+    else st.streak = 0;
+    st.lastN = puzzleNo; store.set('stats', st);
+    if (live) track('finish', {won: win ? 1 : 0, tries: state.tries.length, posters: state.posters ? 1 : 0, streak: st.streak});
+  }
+  document.body.classList.add('done');
+  $('board').classList.toggle('win', win);
+  layout(); setTry();
+  $('submit').textContent = 'See results';
+  $('hint').textContent = win ? 'Every year is on the cards now.' : 'Here’s the right order, with each year.';
+  if (live) toast(win ? ['Bravo!', 'Nicely done.', 'Good work.', 'Just made it.'][state.tries.length - 1] : 'That’s a wrap.');
+  fillResults();
+  if (live) setTimeout(openSheet, 1500);
+}
+function fillResults() {
+  const n = state.tries.length;
+  $('verdict').textContent = state.won ? ['First take!', 'Second take', 'Third take', 'Final take'][n - 1] : 'Cut!';
+  $('vsub').textContent = state.won ? `Solved in ${n} ${n === 1 ? 'try' : 'tries'}.` : 'Better luck tomorrow.';
+  $('grid').innerHTML = state.tries.map(t => `<div class="gr">${t.map((id, i) => `<i class="${id === i ? 'y' : ''}"></i>`).join('')}</div>`).join('');
+  $('grid').setAttribute('aria-label', state.won ? `Solved in ${state.tries.length} of ${MAXT} tries` : 'Not solved');
+  $('ans').innerHTML = P.films.map(f => {
+    const cer = `<a href="https://en.wikipedia.org/wiki/${esc(f.ceremony)}_Academy_Awards">${esc(f.ceremony)} Academy Awards</a>`;
+    const line = P.sunday && f.lostTo
+      ? `Nominated at the ${cer}. Lost to <a href="https://www.imdb.com/title/${esc(f.lostTo.imdb)}/">${esc(f.lostTo.person ? f.lostTo.person + ', ' + f.lostTo.film : f.lostTo.film)}</a>${f.lostTo.song ? ' (“' + esc(f.lostTo.song) + '”)' : ''}.`
+      : `Won at the ${cer}.`;
+    return `<li><span class="y">${f.year}</span><div><a class="t" href="https://www.imdb.com/title/${esc(f.imdb)}/">${esc(f.film)}</a>
+      ${sub(f) ? `<span class="sub">${esc(sub(f))}</span>` : ''}<div class="note">${line}${f.awardedAs ? ` Awarded as ${esc(f.awardedAs)}.` : ''}</div></div></li>`;
+  }).join('');
+  $('catLink').href = 'https://en.wikipedia.org/wiki/' + P.wiki;
+  renderStats();
+}
+function getStats() {
+  const st = store.get('stats', {played: 0, wins: 0, streak: 0, max: 0, dist: []});
+  while (st.dist.length < MAXT + 1) st.dist.splice(Math.max(0, st.dist.length - 1), 0, 0);
+  if (st.dist.length === MAXT + 1 && st.dist.every(v => v === 0)) st.dist = Array(MAXT + 1).fill(0);
+  return st;
+}
+function renderStats() {
+  const st = getStats();
+  const pct = st.played ? Math.round(st.wins / st.played * 100) : 0;
+  $('nums').innerHTML = [[st.played, 'Played'], [pct, 'Win %'], [st.streak, 'Streak'], [st.max, 'Best streak']]
+    .map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${l}</span></div>`).join('');
+  const mx = Math.max(1, ...st.dist), mine = state && state.done ? (state.won ? state.tries.length - 1 : MAXT) : -1;
+  $('bars').innerHTML = st.dist.map((v, i) => `<div class="bar2"><span>${i < MAXT ? i + 1 : 'X'}</span><i class="${i === mine ? 'hi' : ''}" style="width:${Math.max(8, v / mx * 100)}%">${v}</i></div>`).join('');
+}
+function openSheet() { renderStats(); $('scrim').classList.add('on'); $('sheet').classList.add('on'); $('sheet').focus(); }
+function closeSheet() { $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); }
+function shareText() {
+  const head = `Timeframes #${puzzleNo}${P.sunday ? ' · Sunday Edition' : ''}${state.posters ? ' 🎞' : ''}\n${P.category}${P.sunday ? ' (nominees)' : ''}`;
+  return [head, ...state.tries.map(squares), SITE].join('\n');
+}
+function setTry() {
+  const n = state.tries.length;
+  $('posterBtn').hidden = !P.sprite || n === 0;
+  if (n > 0 && prefs.posters && !$('board').classList.contains('posters')) setPosters(true);
+  $('tryLbl').textContent = state.done ? '' : `Try ${Math.min(n + 1, MAXT)} of ${MAXT}`;
+  $('dots').textContent = state.done ? '' : '●'.repeat(MAXT - n) + '○'.repeat(n);
+  if (!state.done) $('hint').textContent = HINTS[Math.min(n, MAXT - 1)];
+}
+function setPosters(on, user) {
+  if (on && user) state.posters = true;
+  $('board').classList.toggle('posters', on);
+  $('posterBtn').setAttribute('aria-pressed', on);
+  save();
+}
+function tick() {
+  const nx = new Date(); nx.setHours(24, 0, 0, 0);
+  const s = Math.max(0, Math.floor((nx - new Date()) / 1000));
+  $('cd').textContent = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+}
+setInterval(tick, 1000); tick();
+
+$('submit').addEventListener('click', () => state && (state.done ? openSheet() : submit()));
+$('posterBtn').addEventListener('click', () => setPosters($('posterBtn').getAttribute('aria-pressed') !== 'true', true));
+$('copy').addEventListener('click', async () => {
+  const text = shareText();
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({text}); track('share', {method: 'sheet'}); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); track('share', {method: 'copy'}); }
+  catch { toast('Couldn’t copy. Try again.'); }
+});
+$('scrim').addEventListener('click', closeSheet);
+document.querySelector('[data-shut]').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+$('helpBtn').addEventListener('click', () => $('helpDlg').showModal());
+$('statsBtn').addEventListener('click', () => state && state.done ? openSheet() : (renderStats(), toast(statLine())));
+$('setBtn').addEventListener('click', () => $('setDlg').showModal());
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+$('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; prefs.theme = b.dataset.t; store.set('prefs', prefs); applyTheme(); });
+$('postSw').addEventListener('click', () => { prefs.posters = !prefs.posters; store.set('prefs', prefs); applyTheme(); if (P && !state.done && state.tries.length) setPosters(prefs.posters || state.posters); });
+function statLine() { const st = store.get('stats', {played: 0, streak: 0}); return `Played ${st.played} · Streak ${st.streak}. Full stats after today’s puzzle.`; }
+
+function enter() {
+  requestAnimationFrame(sizeTile);
+  $('splash').classList.add('gone');
+  setTimeout(() => { $('splash').hidden = true; }, 360);
+  if (!state) return;
+  if (!state.done && !store.get('seen', false)) { store.set('seen', true); $('helpDlg').showModal(); }
+  if (state.done) setTimeout(openSheet, 300);
+}
+$('play').addEventListener('click', enter);
+$('home').addEventListener('click', () => { closeSheet(); $('splash').hidden = false; requestAnimationFrame(() => $('splash').classList.remove('gone')); });
+
+function idle(text, sub) {
+  $('spNo').textContent = sub; $('play').textContent = 'Come back soon'; $('play').disabled = true;
+  $('cat').textContent = text; $('how').textContent = '';
+}
+
+puzzleNo = dayIdx + 1;
+(dayIdx < 0 ? Promise.resolve('soon') : fetch(`days/${DAY}.json`).then(r => r.ok ? r.json() : 'none')).then(data => {
+  if (data === 'soon') return idle('Coming soon', 'Starts ' + launch.toLocaleDateString(undefined, {month: 'long', day: 'numeric'}));
+  if (data === 'none') return idle('New puzzles are on the way', 'Check back soon');
+  P = data; P.sprite = `days/${DAY}.jpg`;
+  $('spNo').textContent = `No. ${puzzleNo}${P.sunday ? ' · Sunday Edition' : P.edition ? ' · ' + P.edition : ''}`;
+  $('pMeta').textContent = `No. ${puzzleNo}`;
+  $('edition').textContent = P.edition || '';
+  $('cat').textContent = today.toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+  $('how').innerHTML = `Put these ${({5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'})[P.films.length] || P.films.length} <b>${esc(P.category)}</b> ${P.sunday ? 'nominees' : 'winners'} in order of release year.`;
+  const saved = store.get('day', null);
+  if (saved && saved.n === puzzleNo && Array.isArray(saved.order) && saved.order.length === P.films.length) {
+    state = {tries: saved.tries || [], done: !!saved.done, won: !!saved.won, posters: !!saved.posters};
+    order = saved.order;
+  } else {
+    state = {tries: [], done: false, won: false, posters: false};
+    let seed = puzzleNo * 2654435761 >>> 0;
+    const rnd = () => { seed = seed + 0x6D2B79F5 >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    do {
+      order = P.films.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    } while (order.filter((v, i) => v === i).length > 1);
+  }
+  $('play').textContent = state.done ? 'See today’s results' : state.tries.length ? 'Continue' : 'Play';
+  replay(); build(); setTry();
+  setPosters(state.tries.length > 0 && (prefs.posters || state.posters));
+  setTry();
+  if (state.done) finish(state.won, false);
+  track('open', {returning: getStats().played > 0 ? 1 : 0});
+}).catch(() => idle('Could not load today’s puzzle', 'Check your connection and reload'));
+}
+</script>
+</body>
+</html>
