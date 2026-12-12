@@ -288,7 +288,7 @@ dialog .sx{top:10px;right:10px}
   <p class="small">Nominations data from the Academy of Motion Picture Arts and Sciences awards database. Timeframes is not affiliated with the Academy. Film links go to IMDb.</p>
   <p class="small tmdb"><a href="https://www.themoviedb.org/" aria-label="TMDB"><img src="tmdb-logo.svg" alt="TMDB" width="92" height="12"></a>Posters and film data from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   <p class="small"><b>Privacy.</b> Your stats and streaks are saved only in this browser. Timeframes counts anonymous plays, results and shares, with a rough country, to see how the game is doing. No cookies, no accounts, nothing that identifies you.</p>
-  <p class="small"><b>Beta.</b> Timeframes is new. If something looks wrong, reply to any Cansler Culture email.</p>
+  <p class="small" id="betaNote"><b>Beta.</b> Timeframes is new. If something looks wrong, reply to any Cansler Culture email.</p>
 </dialog>
 
 <script>
@@ -340,6 +340,8 @@ $('spDate').textContent = today.toLocaleDateString(undefined, {weekday: 'long', 
 
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const DAY = iso(today);
+const BETA_UNTIL = new Date(2027, 0, 1);          // beta tag disappears on Jan 1, 2027 (player's local date)
+if (today >= BETA_UNTIL) ['beta', 'betaNote'].forEach(id => { const el = $(id); if (el) el.remove(); });
 
 // Anonymous counts for the private stats page. Nothing identifying is sent; failures are ignored.
 function track(type, extra) {

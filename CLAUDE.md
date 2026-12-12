@@ -60,8 +60,8 @@ Commit `site/days/`, the review CSV and the raw JSON, then push.
 - Storage keys start with `timeframes:v1` in the player's browser. Changing them wipes everyone's streaks.
 - The site address must stay playtimeframes.com: stats live per address.
 - Share text ends with `playtimeframes.com`. On phones the Share button opens the phone's share menu.
-- The `Beta` tag on the title screen: remove the `<span class="beta" …>` in `site/index.html` when ready,
-  and the "Beta." paragraph in the About section.
+- The `Beta` tag on the title screen and the "Beta." note in About hide themselves from Jan 1, 2027
+  (`BETA_UNTIL` in `site/index.html`). They can be deleted from the page any time after that.
 - TMDB terms require their logo in the credits (`site/tmdb-logo.svg`, shown in the About section).
 - Analytics events (`open`, `start`, `finish`, `share`) carry no IDs, cookies or IP addresses; keep it that way,
   because the privacy note in the About section says so.
