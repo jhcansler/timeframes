@@ -32,8 +32,9 @@ hard modes.
 - Only films from 1934 on. No Documentary.
 - Weekdays and Saturdays: a regular category, weighted by how many eligible winners it has; no category
   repeats within 5 regular days.
-- Fridays: a special category for 13 Fridays at a time, cycling International Feature → Best Director →
-  Best Cinematography → Best Original Score. The running special is kept off regular days.
+- Fridays: a special category by calendar quarter: International Feature (Jan–Mar, plus launch month
+  Dec 2026), Best Director (Apr–Jun), Best Cinematography (Jul–Sep), Best Original Score (Oct–Dec).
+  Set in `QUARTER_SPECIAL` in `generate_year.py`. The running special is kept off regular days.
   International Feature cards show the country.
 - Sundays: "Sunday Edition", nominees that lost (from 1950 on), any category; never International Feature
   two Sundays running. Each film notes what it lost to.
@@ -50,7 +51,7 @@ python3 scripts/generate_year.py data data/puzzles_next.json 2028-01-01 2028-12-
 python3 scripts/build_days.py data/puzzles_next.json site data/posters data/puzzle_review_2028.csv
 python3 scripts/qa.py site data
 ```
-Notes: the Friday cycle restarts from International Feature for a new run unless you change `FRIDAY_CYCLE`;
+Notes: ask the owner which Friday specials he wants for the new year and update `QUARTER_SPECIAL`;
 spacing is not carried over from the previous run, so check `qa.py`'s repeat report near the boundary;
 new posters download from image.tmdb.org; a newer `oscars.csv` needs `fetch_tmdb.py` for new films.
 Commit `site/days/`, the review CSV and the raw JSON, then push.
@@ -61,7 +62,6 @@ Commit `site/days/`, the review CSV and the raw JSON, then push.
 - Share text ends with `playtimeframes.com`. On phones the Share button opens the phone's share menu.
 - The `Beta` tag on the title screen: remove the `<span class="beta" …>` in `site/index.html` when ready,
   and the "Beta." paragraph in the About section.
-- TMDB terms require their logo in the credits; add `site/tmdb-logo.svg` (from themoviedb.org/about/logos-attribution)
-  and an `<img>` in the About section next to the TMDB credit.
+- TMDB terms require their logo in the credits (`site/tmdb-logo.svg`, shown in the About section).
 - Analytics events (`open`, `start`, `finish`, `share`) carry no IDs, cookies or IP addresses; keep it that way,
   because the privacy note in the About section says so.

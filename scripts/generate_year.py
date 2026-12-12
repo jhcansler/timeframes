@@ -5,8 +5,8 @@ Usage: python3 generate_year.py DATA_DIR OUT.json START END
 
 Schedule
   Sunday   -> Sunday Edition: nominees that lost (any category, International Feature included)
-  Friday   -> Friday special. 13 Fridays each, in this order, then the cycle repeats:
-              International Feature, Best Director, Best Cinematography, Best Original Score
+  Friday   -> Friday special by calendar quarter: International Feature (Jan–Mar, plus launch
+              month Dec 2026), Best Director (Apr–Jun), Best Cinematography (Jul–Sep), Best Original Score (Oct–Dec)
   Other    -> a regular category, weighted by how many eligible winners it has.
               The current Friday special category is kept off regular days while it runs,
               and International Feature stays off regular days during its own Friday run.
@@ -41,9 +41,14 @@ CATS = {
  'costume':   ('Best Costume Design', ['COSTUME DESIGN'], 'Academy_Award_for_Best_Costume_Design'),
  'intl':      ('Best International Feature', None, 'Academy_Award_for_Best_International_Feature_Film'),
 }
-FRIDAY_CYCLE = [('intl', 'International Feature Friday'), ('director', 'Director Friday'),
-                ('cinema', 'Cinematography Friday'), ('score', 'Score Friday')]
-FRIDAYS_EACH = 13
+# Friday special by calendar quarter: Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec.
+# Launch-month December 2026 counts as part of the first (International Feature) run.
+QUARTER_SPECIAL = {1: ('intl', 'International Feature Friday'), 2: ('director', 'Director Friday'),
+                   3: ('cinema', 'Cinematography Friday'), 4: ('score', 'Score Friday')}
+SPECIAL_OVERRIDES = {'2026-12': QUARTER_SPECIAL[1]}
+
+def special_for(d):
+    return SPECIAL_OVERRIDES.get(d.strftime('%Y-%m')) or QUARTER_SPECIAL[(d.month - 1) // 3 + 1]
 PERSON = {'director', 'actor', 'actress', 'sactor', 'sactress'}
 COUNTRY = {'Federal Republic of Germany': 'West Germany', 'German Federal Republic': 'West Germany',
            'German Democratic Republic': 'East Germany', 'Union of Soviet Socialist Republics': 'Soviet Union',
@@ -197,7 +202,7 @@ day = 0
 cur = d0
 while cur <= d1:
     wd = cur.weekday()
-    special = FRIDAY_CYCLE[(fri_i // FRIDAYS_EACH) % len(FRIDAY_CYCLE)]
+    special = special_for(cur)
     if wd == 4:
         k, edition = special
         p = make(k, False, diff_pick(False), day)
@@ -227,7 +232,7 @@ json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=0)
 print('days', len(out))
 print('by kind', collections.Counter(p['kind'] for p in out))
 print('regular cats', collections.Counter(p['cat'] for p in out if p['kind'] == 'regular'))
-print('friday', [(p['date'], p['cat']) for p in out if p['kind'] == 'friday'][::13])
+print('friday', collections.Counter((p['date'][:7], p['cat']) for p in out if p['kind'] == 'friday'))
 print('sunday cats', collections.Counter(p['cat'] for p in out if p['kind'] == 'sunday'))
 print('difficulty', collections.Counter(p['difficulty'] for p in out))
 print('spacing relaxed to', collections.Counter((p['kind'], p['spacing']) for p in out))
