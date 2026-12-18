@@ -33,6 +33,12 @@
    LAYOUT: splash fills the screen; game is one centred column with a slim bar; results arrive as a bottom sheet. */
 :root{color-scheme:light dark;--bg:light-dark(#FAF9F5,#111216);--ink:light-dark(#111111,#F1EFE8);--mute:light-dark(#5f5b52,#a7a49b);--card:light-dark(#ffffff,#1d1f25);--line:light-dark(#dcd8cc,#33363e);--blue:light-dark(#1F3C96,#8EA6FF);--on-blue:light-dark(#ffffff,#0c1330);--deep:light-dark(#1F3C96,#15275f);--paper:#FAF9F5;--shadow:light-dark(rgba(17,17,17,.10),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Plain colours for browsers without light-dark() (iPhones before iOS 17.5). Same values as above. */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#FAF9F5;--ink:#111111;--mute:#5f5b52;--card:#ffffff;--line:#dcd8cc;--blue:#1F3C96;--on-blue:#ffffff;--deep:#1F3C96;--shadow:rgba(17,17,17,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111216;--ink:#F1EFE8;--mute:#a7a49b;--card:#1d1f25;--line:#33363e;--blue:#8EA6FF;--on-blue:#0c1330;--deep:#15275f;--shadow:rgba(0,0,0,.45)}}
+:root[data-theme=dark]{--bg:#111216;--ink:#F1EFE8;--mute:#a7a49b;--card:#1d1f25;--line:#33363e;--blue:#8EA6FF;--on-blue:#0c1330;--deep:#15275f;--shadow:rgba(0,0,0,.45)}
+}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -292,7 +298,9 @@ dialog .sx{top:10px;right:10px}
 </dialog>
 
 <script>
-{
+// Wrapped in a function, not a bare { } block: iPhones on older iOS (WebKit before 2024) lose track of
+// the variables in a bare block and the whole game stops before the Play button is wired up.
+(function () {
 const LAUNCH = [2026, 12, 16];                 // year, month, day of Timeframes #1
 const SITE = 'playtimeframes.com';
 const KEY = 'timeframes:v1';
@@ -606,7 +614,7 @@ puzzleNo = dayIdx + 1;
   if (state.done) finish(state.won, false);
   track('open', {returning: getStats().played > 0 ? 1 : 0});
 }).catch(() => idle('Could not load today’s puzzle', 'Check your connection and reload'));
-}
+})();
 </script>
 </body>
 </html>
